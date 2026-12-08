@@ -1,0 +1,12 @@
+services:
+  web:
+    image: asistencia-app-dev
+    build:
+      target: development
+    environment:
+      LAN_IP: ${LAN_IP:-127.0.0.1}
+    volumes:
+      - ./app:/app/app:ro
+      - ./components:/app/components:ro
+      - ./lib:/app/lib:ro
+      - ./public:/app/public:ro

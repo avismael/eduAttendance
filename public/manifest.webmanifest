@@ -1,0 +1,32 @@
+{
+  "name": "EduAttendancePlus",
+  "short_name": "EduAttPlus",
+  "description": "Asistencia, servicio social e identificación para un centro educativo",
+  "lang": "es-SV",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#b9e5f3",
+  "theme_color": "#073b78",
+  "icons": [
+    {
+      "src": "/marca/png/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/marca/png/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/marca/app-icon-1024.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

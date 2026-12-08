@@ -1,0 +1,394 @@
+.page {
+  --login-ink: #102f52;
+  --login-ice: #f3fbff;
+  --login-muted: #c9e3f2;
+  --login-action: #9ce3fa;
+  --login-border: #7199b5;
+  --login-focus: #ffe0a6;
+
+  isolation: isolate;
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: clamp(1.25rem, 3.5vh, 2rem);
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(1.5rem, 4vh, 3rem) 1rem;
+  overflow: hidden;
+  /* Sin minmax(0, …) la columna se estira al min-content del hijo más ancho
+     (el nombre de la app) y el panel se sale del viewport en teléfonos. */
+  grid-template-columns: minmax(0, 1fr);
+  color: var(--login-ink);
+  background:
+    radial-gradient(ellipse at 20% 4%, #f0fcfd 0%, transparent 56%),
+    radial-gradient(ellipse at 88% 92%, #6eb9dc 0%, transparent 65%),
+    #b9e5f3;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    url("/login-campus.svg") center calc(50% + 2rem) / max(52rem, min(98vw, 78rem)) auto no-repeat,
+    radial-gradient(circle, #285e7e30 0.7px, transparent 0.9px) center / 13px 13px;
+}
+
+.masthead {
+  width: 100%;
+  min-width: 0;
+  max-width: 31rem;
+  text-align: center;
+}
+
+.masthead .marca {
+  display: block;
+  width: clamp(4.5rem, 13vw, 6.5rem);
+  height: auto;
+  margin: 0 auto 0.7rem;
+  filter: drop-shadow(0 0.6rem 1.1rem #0a294933);
+}
+
+.masthead h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.9rem, 9vw, 4rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.065em;
+  /* Nombre de una sola palabra: si igual no entra, se parte antes que cortarse. */
+  overflow-wrap: anywhere;
+}
+
+.masthead p {
+  margin: 0.55rem 0 0;
+  color: #214f6b;
+  font-size: clamp(0.875rem, 2.5vw, 1rem);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.panel {
+  width: 100%;
+  max-width: 25rem;
+  min-width: 0;
+  padding: clamp(1.25rem, 5vw, 2rem);
+  border: 1px solid #ceefff84;
+  border-radius: 1.75rem;
+  color: var(--login-ice);
+  background: linear-gradient(145deg, #2b668cef, #10395afa 65%, #102e51);
+  box-shadow:
+    0 1.6rem 4rem #103a6152,
+    inset 0 1px 0 #ebf8ff3d;
+  backdrop-filter: blur(13px);
+}
+
+.panel :is(button, a):focus-visible {
+  outline: 2px solid var(--login-focus);
+  outline-offset: 2px;
+}
+
+.panelHeader {
+  margin-bottom: 1.125rem;
+  text-align: center;
+}
+
+.badge {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  aspect-ratio: 1;
+  margin: 0 auto 0.75rem;
+  padding: 0.5rem;
+  border: 1px solid white;
+  border-radius: 0.95rem;
+  color: #124467;
+  background: linear-gradient(145deg, #f9fdff, #c3e6f5);
+  box-shadow: 0 0.3rem 0.8rem #0a294970;
+}
+
+.badge img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.panelHeader h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+.panelHeader p,
+.help p {
+  margin: 0.3rem 0 0;
+  color: var(--login-muted);
+  font-size: 0.875rem;
+}
+
+.accountSwitch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border: 1px solid #7199b580;
+  border-radius: 0.9rem;
+  background: #0b294a91;
+}
+
+.accountSwitch button,
+.visibility,
+.submit {
+  font: inherit;
+  cursor: pointer;
+}
+
+.accountSwitch button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding: 0.25rem;
+  border: 1px solid transparent;
+  border-radius: 0.65rem;
+  color: var(--login-muted);
+  background: transparent;
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.accountSwitch button[aria-pressed="true"] {
+  border-color: #94c7e18a;
+  color: var(--login-ice);
+  background: #316c93;
+}
+
+.accountSwitch button:hover:not(:disabled) {
+  color: white;
+  background: #316c93;
+}
+
+.form {
+  display: grid;
+  gap: 0.875rem;
+  margin-top: 1.125rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.field label {
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.inputWrap {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding-inline: 0.8rem;
+  border: 1px solid var(--login-border);
+  border-radius: 0.8rem;
+  color: var(--login-muted);
+  background: #092746ad;
+}
+
+.inputWrap:has(input:focus) {
+  border-color: var(--login-focus);
+  outline: 1px solid var(--login-focus);
+}
+
+.inputWrap > svg {
+  flex: none;
+}
+
+.inputWrap input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 2.875rem;
+  padding: 0.4rem 0;
+  border: 0;
+  outline: 0;
+  color: var(--login-ice);
+  background: transparent;
+  color-scheme: dark;
+  font: inherit;
+  font-size: 1rem;
+}
+
+.inputWrap input::placeholder {
+  color: #b5d1e5;
+}
+
+.pinGroup {
+  display: grid;
+  gap: 0.5rem;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.pinGroup legend {
+  width: 100%;
+  margin-bottom: 0.625rem;
+  padding: 0.875rem 0 0;
+  border-top: 1px solid #badcf44d;
+  font-size: 0.9375rem;
+  font-weight: 750;
+}
+
+.pinFields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.625rem;
+}
+
+.pinHelp {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 0.5rem;
+}
+
+.pinHelp p {
+  margin: 0;
+  color: var(--login-muted);
+  font-size: 0.8125rem;
+}
+
+.pinHelp button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding: 0 0.3rem;
+  border: 0;
+  border-radius: 0.4rem;
+  color: var(--login-action);
+  background: transparent;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.pinHelp button:hover {
+  color: white;
+}
+
+@media (max-width: 22rem) {
+  .pinFields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.secretWrap {
+  padding-inline-end: 0.15rem;
+}
+
+.visibility {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.65rem;
+  color: var(--login-muted);
+  background: transparent;
+}
+
+.visibility:hover {
+  color: white;
+  background: #6eb5de26;
+}
+
+.error {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid #f3b3b180;
+  border-radius: 0.75rem;
+  color: #ffe5e5;
+  background: #5b1f30;
+  font-size: 0.875rem;
+}
+
+.error svg {
+  flex: none;
+  margin-top: 0.12rem;
+}
+
+.submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  margin-top: 0.125rem;
+  border: 1px solid #d7f7ff;
+  border-radius: 999px;
+  color: var(--login-ink);
+  background: linear-gradient(#b7edff, var(--login-action));
+  font-weight: 750;
+}
+
+.submit:hover:not(:disabled) {
+  background: #cbf3ff;
+}
+
+.accountSwitch button:disabled,
+.submit:disabled {
+  cursor: default;
+}
+
+.submit:disabled {
+  border-color: #a2cddb;
+  background: #a2cddb;
+}
+
+.help {
+  display: grid;
+  justify-items: center;
+  justify-content: stretch;
+  gap: 0;
+  margin-top: 1rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid #badcf44d;
+  text-align: center;
+}
+
+.help a,
+.help strong {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.help a {
+  padding-inline: 0.45rem;
+  color: var(--login-action);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.help a:hover {
+  color: white;
+}
+
+.help p {
+  margin: -0.15rem 0 0;
+}

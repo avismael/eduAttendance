@@ -1,0 +1,43 @@
+# dependencias
+node_modules/
+
+# build
+.next/
+out/
+build/
+dist/
+
+# entorno
+.env
+.env.local
+.env.*.local
+
+# sistema
+.DS_Store
+*.log
+npm-debug.log*
+
+# cobertura y editores
+coverage/
+.vscode/
+.idea/
+
+# artefactos de build de TypeScript
+tsconfig.tsbuildinfo
+*.tsbuildinfo
+
+# fotos subidas en desarrollo
+/uploads/
+
+# respaldos locales
+respaldos/
+
+# playwright
+test-results/
+playwright-report/
+
+# certificado local de la CA
+certs/
+
+# artefactos de desarrollo
+/carnet-*.pdf

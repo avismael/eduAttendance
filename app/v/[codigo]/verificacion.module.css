@@ -1,0 +1,189 @@
+.page {
+  --ink: #102f52;
+  --muted: #48647a;
+  --line: #b9d7e5;
+  --paper: #f7fcff;
+
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: clamp(1rem, 5vw, 3rem);
+  color: var(--ink);
+  background:
+    radial-gradient(circle, #285e7e24 0.65px, transparent 0.9px) 0 0 / 14px 14px,
+    radial-gradient(ellipse at 88% 100%, #8bc8e3, transparent 70%),
+    linear-gradient(145deg, #effbfd, #c7e8f4);
+}
+
+.panel {
+  width: min(100%, 35rem);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: clamp(1.2rem, 4vw, 1.75rem);
+  background: var(--paper);
+  box-shadow: 0 1.5rem 3.75rem #103a6136;
+}
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(1.15rem, 5vw, 2rem);
+  color: #f3fbff;
+  background: linear-gradient(125deg, #275e82, #102e51 82%);
+}
+
+.hero::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: url("/login-campus.svg") right -8.5rem center / 28rem auto no-repeat;
+  mask-image: linear-gradient(to right, transparent 43%, #000 110%);
+  opacity: 0.57;
+  content: "";
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  margin-bottom: 1.125rem;
+}
+
+.brand p {
+  max-width: 27ch;
+  margin: 0;
+  color: #e1f3fd;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.monogram {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 3.5rem;
+  aspect-ratio: 1;
+  overflow: hidden;
+  padding: 0.35rem;
+  border: 1px solid #fff;
+  border-radius: 1rem;
+  color: var(--ink);
+  background: linear-gradient(145deg, #f9fdff, #c3e6f5);
+  box-shadow: 0 0.25rem 0.7rem #0a294950;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.875rem;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.monogram img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.hero h1 {
+  max-width: 17ch;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.9rem, 6vw, 2.65rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.content {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1.125rem, 5vw, 2rem);
+}
+
+.status {
+  --status-ink: #674521;
+  --status-surface: #f9efdd;
+  --status-icon: #eddab7;
+
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.875rem;
+  border-radius: 1rem;
+  color: var(--status-ink);
+  background: var(--status-surface);
+}
+
+.status[data-estado="vigente"] {
+  --status-ink: #1c5646;
+  --status-surface: #e6f6ee;
+  --status-icon: #c8ebdc;
+}
+
+.status[data-estado="revocado"] {
+  --status-ink: #822e38;
+  --status-surface: #faecee;
+  --status-icon: #f2d6db;
+}
+
+.statusIcon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.5rem;
+  aspect-ratio: 1;
+  border-radius: 0.65rem;
+  background: var(--status-icon);
+}
+
+.status h2 {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.2;
+}
+
+.status p {
+  margin: 0.3rem 0 0;
+  font-size: 0.875rem;
+}
+
+.details {
+  margin: 0;
+}
+
+.details > div {
+  display: grid;
+  grid-template-columns: minmax(5.25rem, 0.65fr) minmax(0, 1fr);
+  gap: 0.5rem;
+  padding-block: 0.65rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.details dt {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.details dd {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.notice svg {
+  flex: none;
+  margin-top: 0.13rem;
+}

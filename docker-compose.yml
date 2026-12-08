@@ -1,0 +1,126 @@
+name: asistencia
+
+services:
+  db:
+    image: postgis/postgis:16-3.4-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-asistencia}
+      POSTGRES_USER: ${POSTGRES_USER:-asistencia}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?definí POSTGRES_PASSWORD en el archivo .env}
+      TZ: ${TZ:-America/El_Salvador}
+    # El huso del servidor se fija acá, no solo con TZ: los reportes y las
+    # marcas dependen de que la base y la aplicación hablen de la misma hora.
+    command:
+      - postgres
+      - -c
+      - timezone=America/El_Salvador
+      - -c
+      - log_timezone=America/El_Salvador
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    # La base no se expone al host: solo la red interna de compose.
+    # Descomentá para inspeccionarla con psql desde tu máquina.
+    # ports:
+    #   - "127.0.0.1:5432:5432"
+
+  migrate:
+    image: asistencia-app
+    build:
+      context: .
+      target: runner
+    command: ["node", "scripts/migrate.mjs"]
+    healthcheck:
+      disable: true
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-asistencia}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-asistencia}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
+  web:
+    image: asistencia-app
+    build:
+      context: .
+      target: runner
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-asistencia}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-asistencia}
+      APP_VERSION: ${APP_VERSION:-0.1.0}
+      TZ: ${TZ:-America/El_Salvador}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      CARNET_PUBLIC_URL: ${CARNET_PUBLIC_URL:-}
+    ports:
+      - "${PORT:-3000}:3000"
+    volumes:
+      - uploads:/app/uploads
+      # el certificado de la CA local, para descargarlo desde el teléfono
+      - ./certs:/app/certs:ro
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  # Solo en desarrollo: carga usuarios y datos de prueba.
+  #   docker compose --profile dev run --rm seed
+  seed:
+    image: asistencia-app
+    build:
+      context: .
+      target: runner
+    command: ["node", "scripts/seed.mjs"]
+    profiles: ["dev"]
+    healthcheck:
+      disable: true
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-asistencia}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-asistencia}
+      TZ: ${TZ:-America/El_Salvador}
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    restart: "no"
+
+  # HTTPS para probar desde el teléfono: GPS y cámara exigen contexto seguro.
+  #   docker compose --profile https up -d
+  https:
+    image: caddy:2-alpine
+    profiles: ["https"]
+    restart: unless-stopped
+    environment:
+      LAN_IP: ${LAN_IP:-127.0.0.1}
+    ports:
+      - "8443:8443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      web:
+        condition: service_started
+
+volumes:
+  db_data:
+  uploads:
+  caddy_data:
+  caddy_config:

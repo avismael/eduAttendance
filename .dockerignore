@@ -1,0 +1,13 @@
+# dependencias y código fuente no van a la imagen
+node_modules
+.next
+.git
+.gitignore
+prototype
+docs
+*.md
+.env
+.env.*
+!.env.example
+npm-debug.log*
+.DS_Store
