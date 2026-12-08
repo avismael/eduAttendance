@@ -118,6 +118,85 @@ El compose publica la aplicación en el puerto `3000` del host. Para exponerla a
 3. Programá el respaldo diario y verificá que se pueda restaurar.
 4. Configurá el reinicio automático: `restart: unless-stopped` ya está puesto en `db` y `web`.
 
+### Dokploy en Hostinger
+
+La configuración específica está en [`docker-compose.dokploy.yml`](../docker-compose.dokploy.yml). Usa PostGIS, aplica las migraciones, crea la primera cuenta de Dirección en una instalación vacía y después levanta la aplicación. No ejecuta el seed ni publica PostgreSQL hacia internet.
+
+#### 1. DNS
+
+En la zona DNS de `quizappinse.online`, creá un registro:
+
+| Tipo | Nombre | Destino | TTL |
+|---|---|---|---|
+| `A` | `eduatt` | IP pública del VPS de Hostinger | 300 o automático |
+
+Eliminá un registro `AAAA` del mismo nombre si apunta a otro servidor. La propagación se comprueba con `dig +short eduatt.quizappinse.online`.
+
+#### 2. Proyecto de Compose
+
+En Dokploy:
+
+1. Creá un proyecto y un servicio **Docker Compose**.
+2. Fuente: `https://github.com/avismael/eduAttendance.git`.
+3. Rama: `main`.
+4. Ruta de Compose: `docker-compose.dokploy.yml`.
+5. Activá **Isolated Deployments** y revisá **Preview Compose** antes del primer despliegue.
+
+#### 3. Variables del panel
+
+Ingresalas en **Environment** de Dokploy, nunca en Git:
+
+```dotenv
+POSTGRES_DB=asistencia
+POSTGRES_USER=asistencia
+POSTGRES_PASSWORD=<secreto-hexadecimal-largo>
+INITIAL_ADMIN_NAME=<nombre-de-la-persona-de-direccion>
+INITIAL_ADMIN_EMAIL=<correo-de-direccion>
+INITIAL_ADMIN_PASSWORD=<clave-inicial-de-al-menos-10-caracteres>
+APP_VERSION=0.50.0
+```
+
+Generá la contraseña de PostgreSQL con `openssl rand -hex 24`. El formato hexadecimal evita romper la URL interna de conexión. La contraseña de Dirección puede usar otros caracteres y debe tener al menos 10.
+
+No agregues `DATABASE_URL`: el Compose la construye dentro de la red privada. Tampoco agregues el archivo de entorno al repositorio.
+
+#### 4. Dominio y HTTPS
+
+En **Domains**, agregá:
+
+- dominio: `eduatt.quizappinse.online`;
+- servicio: `web`;
+- puerto interno: `3000`;
+- HTTPS/Let's Encrypt: activado.
+
+Dokploy agrega las etiquetas de Traefik. No hace falta exponer el puerto `3000` del VPS ni agregar Caddy: el servicio solo declara el puerto interno.
+
+#### 5. Primer despliegue
+
+El orden es deliberado:
+
+1. `db` crea o abre el volumen `eduattendance_db_data`;
+2. `migrate` aplica las migraciones pendientes;
+3. `bootstrap` crea una única cuenta `direccion` si todavía no existe;
+4. `web` arranca y responde en `/api/health`.
+
+Comprobá:
+
+```bash
+curl -fsS https://eduatt.quizappinse.online/api/health
+```
+
+Después entrá con la cuenta inicial, cambiá su contraseña desde **Personal** y quitá `INITIAL_ADMIN_NAME`, `INITIAL_ADMIN_EMAIL` e `INITIAL_ADMIN_PASSWORD` del panel. En despliegues posteriores, `bootstrap` detecta la cuenta existente y no cambia ninguna credencial.
+
+#### 6. Persistencia y copias
+
+Respaldá siempre juntos estos volúmenes nombrados desde Dokploy:
+
+- `eduattendance_db_data`: base PostgreSQL/PostGIS;
+- `eduattendance_uploads`: fotos, logos, fondos y adjuntos.
+
+No uses **Delete volumes** al redesplegar. Una copia de solo uno de los dos volúmenes deja registros o archivos huérfanos.
+
 ---
 
 ## Problemas frecuentes

@@ -163,7 +163,8 @@ Chromium headless en servidor  →  PDF del carnet desde el mismo HTML
 ├── e2e/                      pruebas de recorrido con Playwright
 ├── public/marca/             logo, iconos y manifiesto de la aplicación
 ├── Dockerfile                imagen multi-etapa (deps, build, migrator, runner)
-├── docker-compose.yml        db + migraciones + web
+├── docker-compose.yml        desarrollo y operación directa con Compose
+├── docker-compose.dokploy.yml producción en Dokploy: db + migraciones + bootstrap + web
 └── package.json
 ```
 
