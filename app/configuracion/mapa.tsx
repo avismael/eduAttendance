@@ -92,7 +92,9 @@ export default function Mapa({
   return (
     <div
       ref={caja}
-      className="h-64 w-full overflow-hidden rounded-xl border"
+      /* `isolate` contiene los z-index de Leaflet (400+): sin eso el mapa se
+         dibuja encima de la barra superior fija al scrollear en móvil. */
+      className="relative isolate z-0 h-64 w-full overflow-hidden rounded-xl border"
       aria-label="Mapa del perímetro"
     />
   );

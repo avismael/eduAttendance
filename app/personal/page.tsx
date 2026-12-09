@@ -1,4 +1,12 @@
 import Link from "next/link";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import Shell from "../shell";
 import { pool } from "@/lib/db";
 import { requerirRol } from "@/lib/permisos";
@@ -95,60 +103,114 @@ export default async function Personal({
           <header className="border-b px-4 py-3">
             <h2 className="m-0 text-sm font-bold">Cuentas activas</h2>
           </header>
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="border-b text-left text-muted-foreground">
-                <th className="px-4 py-2 font-medium">Nombre</th>
-                <th className="px-4 py-2 font-medium">Correo</th>
-                <th className="px-4 py-2 font-medium">Rol</th>
-                <th className="px-4 py-2 font-medium">Estado</th>
-                <th className="px-4 py-2 text-right font-medium"> </th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((persona) => (
-                <tr key={persona.id} className="border-b last:border-0">
-                  <td className="px-4 py-2 font-medium">{persona.nombre}</td>
-                  <td className="px-4 py-2 text-muted-foreground">
-                    {persona.email ?? "—"}
-                  </td>
-                  <td className="px-4 py-2">
+
+          {/* Teléfono: una tarjeta por cuenta. La tabla de cinco columnas no
+              entra en 320 px y obligaba a arrastrarla de costado. */}
+          <ul className="divide-y md:hidden">
+            {rows.map((persona) => (
+              <li key={persona.id} className="flex flex-col gap-2 px-4 py-3">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="m-0 truncate text-sm font-semibold">
+                      {persona.nombre}
+                    </p>
+                    <p className="m-0 break-all text-xs text-muted-foreground">
+                      {persona.email ?? "—"}
+                    </p>
+                  </div>
+                  <EditarCuenta
+                    cuenta={{
+                      id: persona.id,
+                      nombre: persona.nombre,
+                      email: persona.email,
+                      rol: persona.rol,
+                      activo: persona.activo,
+                      secciones: persona.secciones,
+                    }}
+                  />
+                </div>
+                <div className="flex flex-wrap items-center gap-2 text-xs">
+                  <span className="rounded-full bg-secondary px-2 py-1 font-medium">
                     {ROLES.find((r) => r.valor === persona.rol)?.etiqueta ??
                       persona.rol}
-                  </td>
-                  <td className="px-4 py-2">
-                    {persona.activo ? (
-                      <span className="text-muted-foreground">Activa</span>
-                    ) : (
-                      <span className="text-destructive">Desactivada</span>
-                    )}
-                  </td>
-                  <td className="px-4 py-2 text-right">
-                    <EditarCuenta
-                      cuenta={{
-                        id: persona.id,
-                        nombre: persona.nombre,
-                        email: persona.email,
-                        rol: persona.rol,
-                        activo: persona.activo,
-                        secciones: persona.secciones,
-                      }}
-                    />
-                  </td>
-                </tr>
-              ))}
-              {rows.length === 0 && (
-                <tr>
-                  <td
-                    colSpan={5}
-                    className="px-4 py-6 text-center text-muted-foreground"
+                  </span>
+                  <span
+                    className={
+                      persona.activo
+                        ? "text-muted-foreground"
+                        : "text-destructive"
+                    }
                   >
-                    Todavía no hay cuentas de personal.
-                  </td>
-                </tr>
-              )}
-            </tbody>
-          </table>
+                    {persona.activo ? "Activa" : "Desactivada"}
+                  </span>
+                </div>
+              </li>
+            ))}
+            {rows.length === 0 && (
+              <li className="px-4 py-6 text-center text-sm text-muted-foreground">
+                Todavía no hay cuentas de personal.
+              </li>
+            )}
+          </ul>
+
+          <div className="hidden md:block">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead className="px-4">Nombre</TableHead>
+                  <TableHead className="px-4">Correo</TableHead>
+                  <TableHead className="px-4">Rol</TableHead>
+                  <TableHead className="px-4">Estado</TableHead>
+                  <TableHead className="px-4 text-right"> </TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {rows.map((persona) => (
+                  <TableRow key={persona.id}>
+                    <TableCell className="px-4 py-2 font-medium">
+                      {persona.nombre}
+                    </TableCell>
+                    <TableCell className="px-4 py-2 text-muted-foreground">
+                      {persona.email ?? "—"}
+                    </TableCell>
+                    <TableCell className="px-4 py-2">
+                      {ROLES.find((r) => r.valor === persona.rol)?.etiqueta ??
+                        persona.rol}
+                    </TableCell>
+                    <TableCell className="px-4 py-2">
+                      {persona.activo ? (
+                        <span className="text-muted-foreground">Activa</span>
+                      ) : (
+                        <span className="text-destructive">Desactivada</span>
+                      )}
+                    </TableCell>
+                    <TableCell className="px-4 py-2 text-right">
+                      <EditarCuenta
+                        cuenta={{
+                          id: persona.id,
+                          nombre: persona.nombre,
+                          email: persona.email,
+                          rol: persona.rol,
+                          activo: persona.activo,
+                          secciones: persona.secciones,
+                        }}
+                      />
+                    </TableCell>
+                  </TableRow>
+                ))}
+                {rows.length === 0 && (
+                  <TableRow>
+                    <TableCell
+                      colSpan={5}
+                      className="px-4 py-6 text-center text-muted-foreground"
+                    >
+                      Todavía no hay cuentas de personal.
+                    </TableCell>
+                  </TableRow>
+                )}
+              </TableBody>
+            </Table>
+          </div>
         </section>
 
 

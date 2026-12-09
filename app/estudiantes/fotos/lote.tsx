@@ -181,6 +181,7 @@ export default function LoteFotos({
       )}
 
       {items.length > 0 && (
+        <div className="tabla-scroll">
         <table className="tabla tabla-lote">
           <thead>
             <tr>
@@ -212,6 +213,7 @@ export default function LoteFotos({
             ))}
           </tbody>
         </table>
+        </div>
       )}
     </div>
   );

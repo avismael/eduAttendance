@@ -1231,6 +1231,9 @@ footer a {
 
 .tabla-lote {
   margin-top: 16px;
+  /* En móvil las columnas de archivo y estudiante no entran: la tabla
+     scrollea dentro de su contenedor en vez de salirse de la página. */
+  min-width: 520px;
 }
 
 .tabla-lote th:nth-child(1) { width: 7%; }
@@ -3184,4 +3187,10 @@ footer a {
 .font-serif {
   font-family: "Iowan Old Style", "Palatino Linotype", Georgia,
     "Times New Roman", serif;
+}
+
+/* contenedor con scroll para tablas que no entran en pantallas chicas */
+.tabla-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }

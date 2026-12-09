@@ -21,7 +21,7 @@ export default async function Cabecera({
   const logo = await textoConfig("institucion.logo", "");
 
   return (
-    <header className="flex flex-wrap items-center gap-4 border-b pb-4">
+    <header className="flex flex-col gap-3 border-b pb-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
       <span
         className="grid size-10 flex-none place-items-center overflow-hidden text-[10px] font-extrabold tracking-wide text-primary"
         aria-hidden="true"
@@ -45,8 +45,12 @@ export default async function Cabecera({
         </p>
       </div>
 
-      <div className="text-right">
-        <p className="text-sm font-semibold leading-tight">{usuario.nombre}</p>
+      {/* En móvil el bloque del usuario ocupa su propia línea: compartirla con
+          el nombre del producto hacía que el encabezado desbordara 27 px. */}
+      <div className="min-w-0 text-right max-sm:w-full max-sm:text-left">
+        <p className="m-0 text-sm font-semibold leading-tight break-words">
+          {usuario.nombre}
+        </p>
         <p className="text-[11px] text-muted-foreground">
           {ROL[usuario.rol] ?? usuario.rol}
           {seccion ? ` · ${seccion}` : ""}

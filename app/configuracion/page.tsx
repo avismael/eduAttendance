@@ -242,14 +242,14 @@ export default async function Configuracion({
 
             <form
               action={subirLogo}
-              className="flex flex-wrap items-center gap-2"
+              className="flex w-full flex-wrap items-center gap-2 sm:w-auto"
             >
               <input
                 name="logo"
                 type="file"
                 accept="image/png,image/jpeg"
                 required
-                className="h-9 rounded-md border border-input bg-transparent px-3 py-1.5 text-sm outline-none file:mr-3 file:rounded file:border-0 file:bg-secondary file:px-2 file:py-1 file:text-xs file:font-semibold"
+                className="h-9 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-1.5 text-sm outline-none file:mr-3 file:rounded file:border-0 file:bg-secondary file:px-2 file:py-1 file:text-xs file:font-semibold sm:w-auto"
               />
               <Button type="submit" variant="outline">
                 Guardar logo
