@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { guardarLogo } from "@/lib/archivos";
 import { pool } from "@/lib/db";
+import { guardarPerimetro } from "@/lib/perimetro";
 import { requerirRol } from "@/lib/permisos";
 
 const ROLES = ["direccion"];
@@ -140,16 +141,8 @@ export async function definirPerimetro(formData: FormData) {
     redirect("/configuracion?error=radio");
   }
 
-  await pool.query(
-    `update lugar
-        set geometria = ST_SetSRID(
-              ST_MakePoint($1::double precision, $2::double precision),
-              4326
-            ),
-            radio_m = $3
-      where tipo = 'campus' and activo`,
-    [lng, lat, radio],
-  );
+  // En una instalación nueva todavía no hay campus: se crea.
+  await guardarPerimetro(pool, { lat, lng, radio });
 
   revalidatePath("/configuracion");
   redirect("/configuracion?ok=perimetro");

@@ -203,6 +203,8 @@ No uses **Delete volumes** al redesplegar. Una copia de solo uno de los dos vol�
 
 | Síntoma | Causa probable | Solución |
 |---|---|---|
+| «Perímetro guardado» pero el mapa vuelve al punto por defecto | La instalación no tenía fila `campus` y el guardado solo editaba una existente (corregido) | Actualizá a la versión con `lib/perimetro.ts` y guardá el perímetro una vez: la app crea el campus |
+| El estudiante no puede marcar: «No hay un perímetro definido» | Nunca se guardó el perímetro del centro | Configuración → Perímetro → **Guardar perímetro** |
 | `migrate` falla con «password authentication failed» | `.env` desactualizado respecto al volumen | `docker compose down -v` y volver a levantar (borra datos) |
 | `migrate` falla con «extension postgis» | Se usó una imagen de Postgres sin PostGIS | Usar `postgis/postgis:16-3.4-alpine` |
 | `web` unhealthy pero responde desde el host | Next standalone se ata al `HOSTNAME` del contenedor | La imagen fija `HOSTNAME=0.0.0.0`; no lo sobrescribas |
